@@ -5,6 +5,8 @@ import com.student.action.exception.StudentNotFoundException;
 import com.student.action.model.Student;
 import com.student.action.service.StudentService;
 import org.apache.coyote.Response;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -17,6 +19,7 @@ import java.util.List;
 @RestController
 @RequestMapping("/api/students")
 public class StudentController {
+    private static final Logger logger = LoggerFactory.getLogger(StudentController.class);
     @Autowired
     private StudentRepository studentRepository;
     @Autowired
@@ -42,6 +45,7 @@ public class StudentController {
 
     @GetMapping("/{id}")
     public Student getStudentById(@PathVariable Long id) {
+        logger.info("Fetching student with id: {} " , id);
         return studentRepository.findById(id).orElseThrow(() -> new StudentNotFoundException("Student with ID:"+id +" not found"));
     }
     @PostMapping("/create")
