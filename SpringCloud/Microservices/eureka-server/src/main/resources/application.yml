@@ -1,0 +1,13 @@
+spring:
+  application:
+    name: eureka-server
+
+server:
+  port: 8761 # Eureka Server runs on port 8761
+
+eureka:
+  instance:
+    hostname: localhost
+  client:
+    register-with-eureka: false # The server doesn't register itself
+    fetch-registry: false       # It does not fetch any registry
